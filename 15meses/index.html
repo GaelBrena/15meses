@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>15 Meses de Amor 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Animaciones de fondo flotante */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pantalla de Registro */
+        .register-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            animation: slideInUp 1s ease-out;
+            z-index: 10;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .register-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 10px #ff6b9d); }
+            to { filter: drop-shadow(0 0 20px #ff6b9d); }
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            animation: successPulse 1s ease-out;
+            display: none;
+        }
+
+        @keyframes successPulse {
+            0% { transform: scale(0.9); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .input-group {
+            margin: 2rem 0;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            font-size: 1.2rem;
+            border: 3px solid #ff9a9e;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            border-color: #c44569;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            transform: scale(1.02);
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #6b7280, #4b5563);
+        }
+
+        /* Pantalla de Bienvenida */
+        .welcome-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            animation: fadeInScale 1s ease-out;
+            display: none;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .welcome-screen h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .welcome-name {
+            font-size: 2rem;
+            color: #c44569;
+            font-weight: 600;
+            margin: 1rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* ¡TEXTO DE 15 MESES MÁS GRANDE Y VISIBLE! */
+        .months-title {
+            font-size: 5rem !important;
+            color: #ff6b9d !important;
+            font-family: 'Dancing Script', cursive !important;
+            margin: 1rem 0 !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1) !important;
+            line-height: 1.2 !important;
+        }
+
+        /* Pantalla de Mensaje de Amor */
+        .love-screen {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 4rem 3rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 700px;
+            width: 90%;
+            display: none;
+            position: relative;
+        }
+
+        .photo-collage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .photo {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 20px;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: photoFloat 10s infinite linear;
+        }
+
+        .photo:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .photo:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .photo:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+        .photo:nth-child(4) { top: 50%; right: 20%; animation-delay: 6s; }
+        .photo:nth-child(5) { bottom: 10%; right: 10%; animation-delay: 8s; }
+
+        @keyframes photoFloat {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .love-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #c44569;
+            margin: 2rem 0;
+            line-height: 1.5;
+            text-align: center;
+            animation: fadeInUp 2s ease-out;
+            white-space: normal;
+            overflow: visible;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .register-screen h1, .welcome-screen h1 {
+                font-size: 2.5rem;
+            }
+            .months-title {
+                font-size: 3.5rem !important;
+            }
+            .love-message {
+                font-size: 1.4rem;
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="floating-hearts" id="hearts"></div>
+
+    <!-- Pantalla de Registro -->
+    <div class="container">
+        <div class="register-screen" id="registerScreen">
+            <h1>💙✨ 15 Meses ✨❤️</h1>
+            <p style="font-size: 1.3rem; color: #666; margin-bottom: 2rem;">Escribe tu nombre mi amor❤️</p>
+            <div class="input-group">
+                <input type="text" id="userName" placeholder="Escribe aqui tu hermoso nombre" maxlength="20">
+            </div>
+            <div id="successMsg" class="success-message">Nombre guardado en mi base de datos de mi corazon❤️✨ ✨</div>
+            <button class="btn" id="createBtn">ingresa tu nombre en mi corazon❤️</button>
+        </div>
+
+        <!-- Pantalla de Login -->
+        <div class="register-screen hidden" id="loginScreen">
+            <h1> 💙✨Iniciar Sesión✨❤️</h1>
+            <p style="font-size: 1.3rem; color: #666; margin-bottom: 2rem;">Ya estas en mi corazon, ingresa tu nombre en mi corazon</p>
+            <div class="input-group">
+                <input type="text" id="loginName" placeholder="Tu nombre especial❤️✨">
+            </div>
+            <button class="btn" onclick="login()">Iniciar Sesión ❤️</button>
+            <button class="btn btn-secondary" onclick="showRegister()">Volver</button>
+        </div>
+
+        <!-- Pantalla de Bienvenida -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <h1>¡Bienvenido mi amor! 💖</h1>
+            <div class="welcome-name" id="welcomeName"></div>
+            <p style="font-size: 1.5rem; color: #666; margin: 2rem 0;">Esta pagina es especial para ti</p>
+            <h2 class="months-title">¡15 MESES SUPER RAPIDO❤️✨💙! </h2>
+            <button class="btn" onclick="nextPage()" style="font-size: 1.5rem; padding: 1.5rem 4rem; margin-top: 2rem;">Siguiente → ✨</button>
+        </div>
+
+        <!-- Pantalla de Mensaje de Amor CON TU TEXTO -->
+        <div class="love-screen" id="loveScreen">
+            <div class="photo-collage">
+    <!-- FOTO 1 - esquina superior izquierda -->
+    <div class="photo" style="background-image: url('Foto1.png'); background-size: cover; background-position: center;"></div>
+    
+    <!-- FOTO 2 - superior derecha -->
+    <div class="photo" style="background-image: url('Foto2.png'); background-size: cover; background-position: center;"></div>
+    
+    <!-- FOTO 3 - inferior izquierda -->
+    <div class="photo" style="background-image: url('Foto3.png'); background-size: cover; background-position: center;"></div>
+    
+    <!-- FOTO 4 - centro derecha -->
+    <div class="photo" style="background-image: url('Foto4.png'); background-size: cover; background-position: center;"></div>
+    
+    <!-- FOTO 5 - inferior derecha -->
+    <div class="photo" style="background-image: url('Foto5.png'); background-size: cover; background-position: center;"></div>
+</div>
+            <h1 style="font-size: 3rem; margin-bottom: 2rem;">💕 Mensaje Especial 💕</h1>
+            <div class="love-message">
+                felicez 15 meses mi amor, han sido de muchas aventuras de muchas risas de muchos momentos, gracias por estar a mi lado usted es mi luz, mi alegria mi todo, gracias por estar siempre a mi lado cuando mas lo necesito de verdad que agradesco cada tiempo que me dedica, es el mejor amor y esta pagina la hice con mucho amor a usted, te amo y vamos por mas meses juntos
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = ['💖', '💕', '💗', '💝', '✨'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Crear cuenta
+        function createAccount() {
+            const name = document.getElementById('userName').value.trim();
+            
+            if (name === '') {
+                alert('Por favor amor pon tu nombre❤️');
+                return;
+            }
+
+            // Guardar nombre
+            localStorage.setItem('registeredName', name);
+            
+            // Mostrar mensaje de éxito
+            const successMsg = document.getElementById('successMsg');
+            successMsg.style.display = 'block';
+            
+            // Cambiar botón
+            const btn = document.getElementById('createBtn');
+            btn.textContent = 'Ya estas dentro de mi base de datos❤️';
+            btn.onclick = function() {
+                showLogin();
+            };
+        }
+
+        // Mostrar pantalla de login
+        function showLogin() {
+            document.getElementById('registerScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            
+            // Poner el nombre en el input de login automáticamente
+            const registeredName = localStorage.getItem('registeredName') || '';
+            document.getElementById('loginName').value = registeredName;
+        }
+
+        // Mostrar pantalla de registro
+        function showRegister() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registerScreen').classList.remove('hidden');
+        }
+
+        // Login
+        function login() {
+            const loginInput = document.getElementById('loginName').value.trim();
+            const registeredName = localStorage.getItem('registeredName') || '';
+            
+            if (loginInput === '' || loginInput !== registeredName) {
+                alert(`¡Nombre incorrecto!\nUsa: "${registeredName}" 💖`);
+                return;
+            }
+
+            // ¡ÉXITO! Mostrar bienvenida
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('welcomeName').textContent = registeredName;
+        }
+
+        // Siguiente página
+        function nextPage() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('loveScreen').style.display = 'block';
+        }
+
+        // Enter key support + Auto-asignar botón crear cuenta
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            
+            // Asignar función al botón crear cuenta
+            document.getElementById('createBtn').onclick = createAccount;
+            
+            // Enter en registro
+            document.getElementById('userName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    createAccount();
+                }
+            });
+            
+            // Enter en login
+            document.getElementById('loginName').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
